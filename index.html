@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Smart Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">✓</div>
+        <div>
+          <strong>TaskFlow</strong>
+          <span>Productivity Hub</span>
+        </div>
+      </div>
+
+      <nav>
+        <a class="nav-link active" href="#dashboard"><span>⌂</span> Dashboard</a>
+        <a class="nav-link" href="#tasks"><span>✓</span> My Tasks</a>
+        <a class="nav-link" href="#analytics"><span>◔</span> Analytics</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="mini-card">
+          <span>Daily Progress</span>
+          <strong id="sideProgress">0%</strong>
+          <div class="progress"><i id="sideBar"></i></div>
+        </div>
+        <button class="theme-btn" id="themeBtn">◐ <span>Toggle Theme</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="text" placeholder="Search tasks...">
+        </div>
+        <div class="profile">
+          <div class="avatar">AT</div>
+          <div>
+            <strong>Adarsh</strong>
+            <small>Frontend Developer</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="content" id="dashboard">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">WELCOME BACK 👋</p>
+            <h1>Build better habits,<br><span>one task at a time.</span></h1>
+            <p class="hero-text">Organize your day, track progress and stay focused.</p>
+          </div>
+          <div class="hero-art">
+            <div class="floating one">✓</div>
+            <div class="floating two">★</div>
+            <div class="hero-circle">TF</div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-icon purple">☷</div>
+            <div><span>Total Tasks</span><strong id="totalTasks">0</strong></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <div><span>Completed</span><strong id="completedTasks">0</strong></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">◷</div>
+            <div><span>Pending</span><strong id="pendingTasks">0</strong></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue">%</div>
+            <div><span>Completion Rate</span><strong id="completionRate">0%</strong></div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <section class="panel tasks-panel" id="tasks">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">YOUR WORKSPACE</p>
+                <h2>My Tasks</h2>
+              </div>
+              <button class="primary-btn" id="openModal">+ Add Task</button>
+            </div>
+
+            <div class="filters">
+              <button class="filter active" data-filter="all">All</button>
+              <button class="filter" data-filter="pending">Pending</button>
+              <button class="filter" data-filter="completed">Completed</button>
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+            <div id="emptyState" class="empty hidden">
+              <div>✓</div>
+              <h3>No tasks found</h3>
+              <p>Add a task or change your filter.</p>
+            </div>
+          </section>
+
+          <aside class="panel progress-panel" id="analytics">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">OVERVIEW</p>
+                <h2>Productivity</h2>
+              </div>
+              <span class="badge">LIVE</span>
+            </div>
+            <div class="donut-wrap">
+              <div class="donut" id="donut">
+                <div><strong id="donutText">0%</strong><span>complete</span></div>
+              </div>
+            </div>
+            <div class="legend">
+              <div><span class="dot done"></span> Completed <strong id="legendDone">0</strong></div>
+              <div><span class="dot todo"></span> Pending <strong id="legendTodo">0</strong></div>
+            </div>
+            <div class="quote">
+              <span>“</span>
+              <p>Small progress is still progress. Keep going.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer>TaskFlow © 2026 · Built with HTML, CSS & JavaScript</footer>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <button class="close" id="closeModal">×</button>
+      <p class="eyebrow">NEW TASK</p>
+      <h2>Create a task</h2>
+      <form id="taskForm">
+        <label>Task title
+          <input id="taskTitle" required maxlength="80" placeholder="e.g. Complete React assignment">
+        </label>
+        <label>Category
+          <select id="taskCategory">
+            <option>Development</option>
+            <option>Study</option>
+            <option>Personal</option>
+            <option>Work</option>
+          </select>
+        </label>
+        <label>Priority
+          <select id="taskPriority">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
+        <button class="primary-btn full" type="submit">Create Task</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
